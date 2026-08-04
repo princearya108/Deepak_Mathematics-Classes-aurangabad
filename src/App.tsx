@@ -1,6 +1,7 @@
 import { LanguageProvider } from './components/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { FeatureBanner } from './components/FeatureBanner';
 import { About } from './components/About';
 import { Courses } from './components/Courses';
 import { Methodology } from './components/Methodology';
@@ -21,6 +22,9 @@ function AppContent() {
       <main className="flex-grow">
         {/* Hero Section with floating symbols */}
         <Hero />
+
+        {/* Recreated Banner Section */}
+        <FeatureBanner />
 
         {/* About Faculty & Institute */}
         <About />
