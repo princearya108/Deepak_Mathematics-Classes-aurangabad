@@ -27,43 +27,200 @@ const CountUpNumber: React.FC<{ value: number; suffix?: string; duration?: numbe
   return <span>{count}{suffix}</span>;
 };
 
+interface TopperData {
+  name: string;
+  exam: string;
+  score: string;
+  year: string;
+  badge: string;
+  color: string;
+  img: string;
+}
+
 export const Results: React.FC = () => {
   const { t } = useLanguage();
+  const [filterYear, setFilterYear] = useState<'all' | '2023' | '2022'>('all');
 
-  const toppers = [
+  const toppers: TopperData[] = [
+    // 2023 Toppers
     {
-      name: 'Rohan Verma',
-      exam: 'IIT-JEE Advanced',
-      score: 'AIR 1402',
-      year: '2025',
-      badge: 'JEE Clear',
-      color: 'border-yellow-500 bg-yellow-500/5'
-    },
-    {
-      name: 'Anjali Kumari',
+      name: 'Aman',
       exam: 'BSEB Class 12th',
-      score: '482/500 (96.4%)',
-      year: '2025',
-      badge: 'District Topper',
-      color: 'border-blue-500 bg-blue-500/5'
+      score: '100/100 (Perfect Score)',
+      year: '2023',
+      badge: 'Aurangabad District Topper',
+      color: 'border-yellow-500 bg-yellow-500/5',
+      img: '/toppers/aman.jpg'
     },
     {
-      name: 'Siddharth Singh',
-      exam: 'JEE Main',
-      score: '99.87 Percentile',
-      year: '2025',
-      badge: 'Calculus Specialist',
-      color: 'border-purple-500 bg-purple-500/5'
+      name: 'Azad',
+      exam: 'BSEB Class 12th',
+      score: '99 D (Distinction)',
+      year: '2023',
+      badge: 'Parsa Jain, Mali',
+      color: 'border-blue-500 bg-blue-500/5',
+      img: '/toppers/azad.jpg'
     },
     {
-      name: 'Priyanka Sen',
-      exam: 'CBSE Class 12th',
-      score: '98% in Maths',
-      year: '2025',
-      badge: 'School Topper',
-      color: 'border-green-500 bg-green-500/5'
+      name: 'Shruti',
+      exam: 'BSEB Class 12th',
+      score: '99 D (Distinction)',
+      year: '2023',
+      badge: 'Amba Topper',
+      color: 'border-purple-500 bg-purple-500/5',
+      img: '/toppers/shruti.jpg'
+    },
+    {
+      name: 'Shubham',
+      exam: 'BSEB Class 12th',
+      score: '99 D (Distinction)',
+      year: '2023',
+      badge: 'Deo Topper',
+      color: 'border-green-500 bg-green-500/5',
+      img: '/toppers/shubham.jpg'
+    },
+    {
+      name: 'Payal',
+      exam: 'BSEB Class 12th',
+      score: '97 D (Distinction)',
+      year: '2023',
+      badge: 'Police Line, Aurangabad',
+      color: 'border-indigo-500 bg-indigo-500/5',
+      img: '/toppers/payal.jpg'
+    },
+    {
+      name: 'Chotu',
+      exam: 'BSEB Class 12th',
+      score: '95 D (Distinction)',
+      year: '2023',
+      badge: 'Pritampur, Tengra',
+      color: 'border-pink-500 bg-pink-500/5',
+      img: '/toppers/chotu.jpg'
+    },
+    {
+      name: 'Pappu',
+      exam: 'BSEB Class 12th',
+      score: '94 D (Distinction)',
+      year: '2023',
+      badge: 'Barheta, Deo',
+      color: 'border-teal-500 bg-teal-500/5',
+      img: '/toppers/pappu.jpg'
+    },
+    {
+      name: 'Rohit',
+      exam: 'BSEB Class 12th',
+      score: '92 D (Distinction)',
+      year: '2023',
+      badge: 'Parsa Jain, Mali',
+      color: 'border-rose-500 bg-rose-500/5',
+      img: '/toppers/rohit.jpg'
+    },
+    {
+      name: 'Kajal',
+      exam: 'BSEB Class 12th',
+      score: '91 D (Distinction)',
+      year: '2023',
+      badge: 'Dharampur Topper',
+      color: 'border-orange-500 bg-orange-500/5',
+      img: '/toppers/kajal_2023.jpg'
+    },
+
+    // 2022 Toppers
+    {
+      name: 'Kajal',
+      exam: 'BSEB Class 12th',
+      score: '99 D (Distinction)',
+      year: '2022',
+      badge: 'Aurangabad Topper',
+      color: 'border-blue-500 bg-blue-500/5',
+      img: '/toppers/kajal_2022.jpg'
+    },
+    {
+      name: 'Anu',
+      exam: 'BSEB Class 12th',
+      score: '99 D (Distinction)',
+      year: '2022',
+      badge: 'Amba Topper',
+      color: 'border-purple-500 bg-purple-500/5',
+      img: '/toppers/anu.jpg'
+    },
+    {
+      name: 'Saurabh',
+      exam: 'BSEB Class 12th',
+      score: '99 D (Distinction)',
+      year: '2022',
+      badge: 'Nabinagar Topper',
+      color: 'border-green-500 bg-green-500/5',
+      img: '/toppers/saurav.jpg'
+    },
+    {
+      name: 'Rahul',
+      exam: 'BSEB Class 12th',
+      score: '99 D (Distinction)',
+      year: '2022',
+      badge: 'Aurangabad Topper',
+      color: 'border-yellow-500 bg-yellow-500/5',
+      img: '/toppers/rahul.jpg'
+    },
+    {
+      name: 'Deepak',
+      exam: 'BSEB Class 12th',
+      score: '99 D (Distinction)',
+      year: '2022',
+      badge: 'Karma Road, Aurangabad',
+      color: 'border-indigo-500 bg-indigo-500/5',
+      img: '/toppers/deepak.jpg'
+    },
+    {
+      name: 'Shashikant',
+      exam: 'BSEB Class 12th',
+      score: '97 D (Distinction)',
+      year: '2022',
+      badge: 'Jamhor Topper',
+      color: 'border-pink-500 bg-pink-500/5',
+      img: '/toppers/shashikant.jpg'
+    },
+    {
+      name: 'Abhishek',
+      exam: 'BSEB Class 12th',
+      score: '97 D (Distinction)',
+      year: '2022',
+      badge: 'Baranda, Baluganj',
+      color: 'border-teal-500 bg-teal-500/5',
+      img: '/toppers/abhishek.jpg'
+    },
+    {
+      name: 'Ritesh',
+      exam: 'BSEB Class 12th',
+      score: '95 D (Distinction)',
+      year: '2022',
+      badge: 'Baranda, Baluganj',
+      color: 'border-rose-500 bg-rose-500/5',
+      img: '/toppers/ritesh.jpg'
+    },
+    {
+      name: 'Prince',
+      exam: 'BSEB Class 12th',
+      score: '95 D (Distinction)',
+      year: '2022',
+      badge: 'Rasalpur Topper',
+      color: 'border-orange-500 bg-orange-500/5',
+      img: '/toppers/prince.jpg'
+    },
+    {
+      name: 'Priyanshu',
+      exam: 'BSEB Class 12th',
+      score: '94 D (Distinction)',
+      year: '2022',
+      badge: 'Daumuhan, Amba',
+      color: 'border-red-500 bg-red-500/5',
+      img: '/toppers/priyanshu.jpg'
     }
   ];
+
+  const filteredToppers = toppers.filter((t) =>
+    filterYear === 'all' ? true : t.year === filterYear
+  );
 
   return (
     <section id="results" className="py-24 bg-white relative overflow-hidden">
@@ -93,13 +250,13 @@ export const Results: React.FC = () => {
               <Award className="w-6 h-6" />
             </div>
             <h3 className="text-4xl sm:text-5xl font-black text-navy tracking-tight mb-2">
-              <CountUpNumber value={98} suffix="%" />
+              <CountUpNumber value={100} suffix="/100" />
             </h3>
             <h4 className="font-extrabold text-navy text-sm uppercase tracking-wider mb-1">
-              Highest Board Score
+              Highest Board Score (Perfect Score)
             </h4>
             <p className="text-gray-500 text-xs sm:text-sm font-light">
-              Consistent record of state-level board scorers in BSEB & CBSE.
+              Consistent record of state-level board scorers in BSEB (Aman, 100/100 in 2023).
             </p>
           </div>
 
@@ -116,7 +273,7 @@ export const Results: React.FC = () => {
               IIT-JEE & NIT Selections
             </h4>
             <p className="text-gray-500 text-xs sm:text-sm font-light">
-              Students securing admissions in premier national colleges.
+              Students securing admissions in premier national engineering colleges.
             </p>
           </div>
 
@@ -133,67 +290,103 @@ export const Results: React.FC = () => {
               Overall Board Success Rate
             </h4>
             <p className="text-gray-500 text-xs sm:text-sm font-light">
-              Outstanding results year-over-year in high school board checks.
+              Outstanding results year-over-year in high school board examinations.
             </p>
           </div>
 
         </div>
 
-        {/* Toppers Cards Grid */}
-        <div className="text-left mb-8">
-          <span className="bg-secondary/15 text-secondary border border-secondary/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide inline-block mb-3">
-            Topper Hall of Fame
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">
-            Academic Achievers & Rankers
-          </h3>
+        {/* Toppers Cards Section Header & Filter Tabs */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-gray-150 pb-6">
+          <div className="text-left">
+            <span className="bg-secondary/15 text-secondary border border-secondary/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide inline-block mb-3">
+              Topper Hall of Fame
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black text-navy tracking-tight">
+              Academic Achievers & Board Rankers
+            </h3>
+          </div>
+
+          {/* Filter tabs */}
+          <div className="flex bg-gray-50 border border-gray-200 p-1.5 rounded-2xl shadow-inner self-start md:self-auto">
+            <button
+              onClick={() => setFilterYear('all')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
+                filterYear === 'all' ? 'bg-primary text-white shadow-md' : 'text-gray-500 hover:text-navy'
+              }`}
+            >
+              Show All
+            </button>
+            <button
+              onClick={() => setFilterYear('2023')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
+                filterYear === '2023' ? 'bg-primary text-white shadow-md' : 'text-gray-500 hover:text-navy'
+              }`}
+            >
+              2023 Results
+            </button>
+            <button
+              onClick={() => setFilterYear('2022')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
+                filterYear === '2022' ? 'bg-primary text-white shadow-md' : 'text-gray-500 hover:text-navy'
+              }`}
+            >
+              2022 Results
+            </button>
+          </div>
         </div>
 
+        {/* Toppers Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {toppers.map((topper, idx) => (
+          {filteredToppers.map((topper, idx) => (
             <div
               key={idx}
               className={`glass rounded-3xl border-2 ${topper.color} p-6 flex flex-col justify-between hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative overflow-hidden group text-left`}
             >
-              {/* Topper background math symbol */}
+              {/* Topper background watermark */}
               <div className="absolute -right-2 -bottom-2 font-mono text-7xl font-black text-black/[0.02] group-hover:text-primary/[0.04] pointer-events-none select-none transition-colors">
-                #
+                {topper.year}
               </div>
 
               <div className="space-y-4">
-                {/* Visual placeholder box representing Topper Image */}
+                {/* Visual box representing Topper Image */}
                 <div className="w-full aspect-[4/5] rounded-2xl bg-navy-light/95 relative overflow-hidden flex flex-col justify-between p-4 shadow-inner border border-white/5">
-                  {/* Floating geometric overlay */}
-                  <svg className="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="30" fill="none" stroke="white" strokeWidth="1.5" />
-                    <line x1="20" y1="20" x2="80" y2="80" stroke="white" strokeWidth="1.5" />
-                  </svg>
+                  
+                  {/* Real Image of Topper */}
+                  <img 
+                    src={topper.img} 
+                    className="w-full h-full object-cover absolute inset-0 z-0 group-hover:scale-105 transition-transform duration-500" 
+                    alt={topper.name} 
+                  />
 
-                  <div className="flex justify-between items-start">
-                    <span className="bg-white/15 text-white font-mono text-[9px] font-bold px-2 py-0.5 rounded-md uppercase border border-white/10">
+                  {/* Dark gradient cover for text overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/95 via-navy-dark/30 to-transparent z-10" />
+
+                  <div className="flex justify-between items-start relative z-20">
+                    <span className="bg-white/15 text-white font-mono text-[9px] font-bold px-2 py-0.5 rounded-md uppercase border border-white/10 backdrop-blur-sm">
                       {topper.year}
                     </span>
                     <Star className="w-3.5 h-3.5 text-yellow-400 fill-current" />
                   </div>
 
-                  <div className="text-center my-auto">
-                    <span className="block font-semibold text-[10px] text-white/50 uppercase tracking-widest mb-1">
+                  <div className="text-center my-auto relative z-20">
+                    <span className="block font-semibold text-[9px] text-white/70 uppercase tracking-widest mb-0.5">
                       {topper.badge}
                     </span>
-                    <span className="block font-black text-sm text-white tracking-wide uppercase leading-tight">
+                    <span className="block font-black text-base text-white tracking-wide uppercase leading-tight">
                       {topper.name}
                     </span>
-                    <span className="inline-block mt-2 bg-white/10 text-white font-bold text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider">
+                    <span className="inline-block mt-2 bg-white/10 text-white font-bold text-[8px] px-2 py-0.5 rounded-full uppercase tracking-wider">
                       Official Topper
                     </span>
                   </div>
 
-                  <div className="border-t border-white/10 pt-2 flex justify-center text-[9px] text-white/60 font-mono">
+                  <div className="border-t border-white/10 pt-2 flex justify-center text-[9px] text-white/70 font-mono relative z-20">
                     DEEPAK MATHS CLASSES
                   </div>
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-1 relative z-20">
                   <span className="block text-[10px] font-extrabold text-primary uppercase tracking-widest">
                     {topper.exam}
                   </span>

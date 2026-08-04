@@ -112,6 +112,13 @@ export const Footer: React.FC = () => {
                 <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
                 <span><strong>Sinha College More:</strong> Near College main street, Aurangabad, Bihar, 824101.</span>
               </li>
+              <li className="flex items-start space-x-2 pt-2 border-t border-white/5">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500 mt-1.5 flex-shrink-0" />
+                <span>
+                  <strong>Contact Numbers:</strong><br />
+                  <a href="tel:+919939920975" className="hover:text-blue-400 transition-colors">+91 99399 20975</a> / <a href="tel:+917903418738" className="hover:text-blue-400 transition-colors">+91 79034 18738</a>
+                </span>
+              </li>
             </ul>
           </div>
 

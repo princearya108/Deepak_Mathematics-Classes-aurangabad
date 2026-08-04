@@ -95,10 +95,10 @@ export const Contact: React.FC = () => {
                 <div>
                   <h4 className="font-extrabold text-navy text-sm uppercase tracking-wider">{t.contactPhoneTitle}</h4>
                   <a href="tel:+919939920975" className="block text-gray-500 text-sm font-light mt-1 hover:text-primary transition-colors">
-                    +91 99399 20975
+                    +91 99399 20975 (WhatsApp)
                   </a>
-                  <a href="tel:09939920975" className="block text-gray-500 text-xs font-light hover:text-primary transition-colors">
-                    Local: 099399 20975
+                  <a href="tel:+917903418738" className="block text-gray-500 text-sm font-light hover:text-primary transition-colors">
+                    +91 79034 18738
                   </a>
                 </div>
               </div>
